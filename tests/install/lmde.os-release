@@ -1,0 +1,4 @@
+ID=linuxmint
+ID_LIKE=debian
+VERSION_CODENAME=faye
+DEBIAN_CODENAME=bookworm

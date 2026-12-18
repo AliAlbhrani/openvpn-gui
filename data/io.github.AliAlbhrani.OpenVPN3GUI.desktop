@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OpenVPN 3
+GenericName=VPN Client
+Comment=Connect and switch between your OpenVPN servers
+Exec=openvpn-gui
+Icon=io.github.AliAlbhrani.OpenVPN3GUI
+Terminal=false
+Categories=Network;
+Keywords=vpn;openvpn;network;
+StartupNotify=true

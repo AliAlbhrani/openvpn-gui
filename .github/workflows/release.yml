@@ -1,0 +1,32 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # Debian 12 has the oldest GTK/libadwaita/glibc we support, so the binary runs on newer distros too.
+    container: debian:12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl build-essential pkg-config \
+            libgtk-4-dev libadwaita-1-dev
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: cargo build --release --locked
+      - name: Collect release files
+        run: |
+          mkdir dist
+          cp target/release/openvpn-gui dist/openvpn-gui-x86_64
+          cp data/*.desktop data/*.svg install.sh dist/
+          cd dist && sha256sum openvpn-gui-x86_64 *.desktop *.svg > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

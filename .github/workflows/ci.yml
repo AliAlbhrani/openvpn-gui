@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Build on the oldest supported distro so the binary runs everywhere newer.
+    container: debian:12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl build-essential pkg-config \
+            libgtk-4-dev libadwaita-1-dev shellcheck
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --component clippy
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: cargo clippy --locked -- -D warnings
+      - run: cargo test --locked
+      - run: shellcheck install.sh tests/install_test.sh
+      - run: bash tests/install_test.sh
