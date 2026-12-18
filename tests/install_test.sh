@@ -48,5 +48,7 @@ check "old cargo rejected" "$(INSTALL_SH_LIB=1 bash -c '. ./install.sh; cargo_ne
 check "new cargo accepted" "$(INSTALL_SH_LIB=1 bash -c '. ./install.sh; cargo_new_enough "cargo 1.100.1 (3acc79c0c 2026-11-05)" && echo yes || echo no')" yes
 check "minimum cargo accepted" "$(INSTALL_SH_LIB=1 bash -c '. ./install.sh; cargo_new_enough "cargo 1.88.0" && echo yes || echo no')" yes
 
+check "help works when piped" "$(bash -s -- --help < install.sh 2>&1 | grep -c -- '--from-source')" 1
+
 rm -rf "$home"
 exit $fail
