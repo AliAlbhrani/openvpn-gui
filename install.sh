@@ -217,7 +217,15 @@ main() {
         --uninstall) mode=uninstall ;;
         --dry-run) DRY_RUN=1 ;;
         -h | --help)
-            sed -n '2,8p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+            # Printed from here, not read from this file: with `curl | bash` there is no file.
+            cat <<'EOF'
+Installs the OpenVPN 3 GUI for the current user, plus OpenVPN 3 itself when it's missing.
+
+  install.sh                 download the prebuilt app (default)
+  install.sh --from-source   build it on this machine instead
+  install.sh --uninstall     remove the app (leaves OpenVPN 3 and your configurations)
+  install.sh --dry-run       print what would be done
+EOF
             return
             ;;
         *) die "Unknown option: $arg (try --help)" ;;
